@@ -1,7 +1,13 @@
 import allure
+from allure_commons.types import Severity
 from selene import browser, by, be, have
 
-
+@allure.severity(Severity.NORMAL)
+@allure.feature("Issues")
+@allure.story("Отображение заголовка Issue")
+@allure.label("owner", "Valeriy Nasyrov")
+@allure.tag("web")
+@allure.link("https://github.com/vnasyrov/Python_Education/issues", name="Страница с Issues")
 def test_github_steps():
     with allure.step("Открываем главную страницу GitHub"):
         browser.open("https://github.com")
