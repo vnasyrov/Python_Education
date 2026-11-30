@@ -18,6 +18,8 @@
 | 6 | [`python_hw6_python_basics2`](https://github.com/vnasyrov/Python_Education/tree/main/python_hw6_python_basics2) | Основы Python II: условия, циклы и функции |
 | 7 | [`python_hw7_file_work`](https://github.com/vnasyrov/Python_Education/tree/main/python_hw7_file_work) | Работа с файлами: CSV, XLSX, PDF и ZIP |
 | 8 | [`python_hw8_python_basics3`](https://github.com/vnasyrov/Python_Education/tree/main/python_hw8_python_basics3) | Основы Python III: ООП, `Product`, `Cart` и pytest |
+| 9 | [`python_hw9_pageObjects`](https://github.com/vnasyrov/Python_Education/tree/main/python_hw9_pageObjects) | Page Objects: вынос работы со страницей DemoQA в отдельный класс |
+| 10 | [`python_hw10_allureReports`](https://github.com/vnasyrov/Python_Education/tree/main/python_hw10_allureReports) | Allure Reports: отчёты pytest, шаги, вложения и аннотации |
 
 ## Структура репозитория
 
@@ -31,6 +33,9 @@ Python_Education/
 ├── python_hw6_python_basics2/
 ├── python_hw7_file_work/
 ├── python_hw8_python_basics3/
+├── python_hw9_pageObjects/
+├── python_hw10_allureReports/
+├── .gitattributes
 ├── .gitignore
 └── README.md
 ```
@@ -103,12 +108,12 @@ pytest python_hw8_python_basics3
 
 ## Как добавить следующую домашнюю работу
 
-1. Создать директорию с номером и названием урока, например `python_hw9_new_topic`.
+1. Создать директорию с номером и названием урока, например `python_hw11_new_topic`.
 2. Поместить внутрь код, тесты, ресурсы и `requirements.txt`.
-3. Добавить новую строку в таблицу [«Домашние работы»](#домашние-работы).
+3. Добавить новую строку в таблицу [«Домашние работы»](#домашние-работы) и обновить [структуру репозитория](#структура-репозитория).
 4. Зафиксировать изменения одним понятным коммитом.
 
 ```bash
-git add python_hw9_new_topic README.md
-git commit -m "feat: add homework 9"
+git add python_hw11_new_topic README.md
+git commit -m "feat: add homework 11"
 ```
