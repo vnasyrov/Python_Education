@@ -1,7 +1,7 @@
 from pages.registration_page import RegistrationPage
 
 
-def test_demoqa_form():
+def test_demoqa_form(setup_browser):
     registration_page = RegistrationPage()
     registration_page.open()
 
