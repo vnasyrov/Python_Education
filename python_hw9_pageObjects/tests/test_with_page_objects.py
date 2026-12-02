@@ -1,49 +1,70 @@
+import allure
+
 from pages.registration_page import RegistrationPage
 
 
 def test_demoqa_form(setup_browser):
     registration_page = RegistrationPage()
-    registration_page.open()
+    with allure.step("Открываем страницу регистрации"):
+        registration_page.open()
 
     # Основные поля
-    registration_page.fill_first_name('Valeriy')
-    registration_page.fill_last_name('Nasyrov')
-    registration_page.fill_email('user@example.com')
-    registration_page.fill_gender('Male')
-    registration_page.fill_phone('9999999999')
+    with allure.step("Вводим имя"):
+        registration_page.fill_first_name('Valeriy')
+
+    with allure.step("Вводим фамилию"):
+        registration_page.fill_last_name('Nasyrov')
+
+    with allure.step("Вводим почтовый адрес"):
+        registration_page.fill_email('user@example.com')
+
+    with allure.step("Выбираем пол"):
+        registration_page.fill_gender('Male')
+
+    with allure.step("Вводим номер телефона"):
+        registration_page.fill_phone('9999999999')
 
     # Дата рождения
-    registration_page.fill_birthday(12, 'July', 1993)
+    with allure.step("Вводим дату рождения"):
+        registration_page.fill_birthday(12, 'July', 1993)
 
     # Subjects
-    registration_page.fill_subject('Maths')
+    with allure.step("Выбираем предмет"):
+        registration_page.fill_subject('Maths')
 
     #Hobbies
-    registration_page.fill_hobbies('Sports', 'Reading', 'Music')
+    with allure.step("Выбираем хобби"):
+        registration_page.fill_hobbies('Sports', 'Reading', 'Music')
 
     # Picture
-    registration_page.upload_picture('1.jpg')
+    with allure.step("Добавляем изображение"):
+        registration_page.upload_picture('1.jpg')
 
     # Current Address
-    registration_page.fill_address('Los Angeles')
+    with allure.step("Вводим адрес"):
+        registration_page.fill_address('Los Angeles')
 
     # State
-    registration_page.fill_state('Uttar Pradesh')
+    with allure.step("Выбираем штат"):
+        registration_page.fill_state('Uttar Pradesh')
 
     # City
-    registration_page.fill_city('Agra')
+    with allure.step("Выбираем город"):
+        registration_page.fill_city('Agra')
 
     # Submit
-    registration_page.submit()
-    registration_page.should_have_registered(
-        full_name='Valeriy Nasyrov',
-        email='user@example.com',
-        gender='Male',
-        phone='9999999999',
-        birthday='12 July,1993',
-        subjects='Maths',
-        hobbies='Sports, Reading, Music',
-        picture='1.jpg',
-        current_address='Los Angeles',
-        state_city='Uttar Pradesh Agra'
-    )
+    with allure.step("Жмем на кнопку отправки"):
+        registration_page.submit()
+    with allure.step("Проверяем корректность данных в форме"):
+        registration_page.should_have_registered(
+            full_name='Valeriy Nasyrov',
+            email='user@example.com',
+            gender='Male',
+            phone='9999999999',
+            birthday='12 July,1993',
+            subjects='Maths',
+            hobbies='Sports, Reading, Music',
+            picture='1.jpg',
+            current_address='Los Angeles',
+            state_city='Uttar Pradesh Agra'
+        )
