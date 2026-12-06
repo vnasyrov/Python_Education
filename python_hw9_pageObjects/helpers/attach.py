@@ -1,16 +1,20 @@
 import allure
 from allure_commons.types import AttachmentType
+from selenium.webdriver.remote.command import Command
 
 
 def add_screenshot(browser):
     png = browser.driver.get_screenshot_as_png()
     allure.attach(body=png, name='screenshot', attachment_type=AttachmentType.PNG, extension='.png')
 
-
 def add_logs(browser):
-    log = "".join(f'{text}\n' for text in browser.driver.get_log(log_type='browser'))
-    allure.attach(log, 'browser_logs', AttachmentType.TEXT, '.log')
+    entries = browser.driver.execute(Command.GET_LOG, {"type": "browser"})["value"]
+    log = "".join(f"{entry}\n" for entry in entries)
+    allure.attach(log, "browser_logs", AttachmentType.TEXT, ".log")
 
+# def add_logs(browser):
+#     log = "".join(f'{text}\n' for text in browser.driver.get_log(log_type='browser'))
+#     allure.attach(log, 'browser_logs', AttachmentType.TEXT, '.log')
 
 def add_html(browser):
     html = browser.driver.page_source
