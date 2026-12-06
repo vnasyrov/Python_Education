@@ -8,8 +8,6 @@ def test_demoqa_form(setup_browser):
     with allure.step("Открываем страницу регистрации"):
         registration_page.open()
 
-    setup_browser.driver.execute_script("console.error('allure-log-check')")
-
     # Основные поля
     with allure.step("Вводим имя"):
         registration_page.fill_first_name('Valeriy')
