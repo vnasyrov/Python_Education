@@ -1,3 +1,5 @@
+import os
+
 import pytest
 
 from selenium import webdriver
@@ -18,8 +20,12 @@ def setup_browser(request):
         }
     }
     options.capabilities.update(selenoid_capabilities)
+
+    selenoid_url = os.getenv('SELENOID_URL', 'selenoid.qa.guru')
+    print(os.getenv('SELENOID_URL'))
+
     driver = webdriver.Remote(
-        command_executor=f"https://qa_engineer:-aAb_-4gs53FD@selenoid.qa.guru/wd/hub",
+        command_executor=f"https://qa_engineer:-aAb_-4gs53FD@{selenoid_url}/wd/hub",
         options=options
     )
 
@@ -34,6 +40,6 @@ def setup_browser(request):
     attach.add_screenshot(browser)
     attach.add_logs(browser)
     attach.add_html(browser)
-    attach.add_video(browser)
+    attach.add_video(browser, selenoid_url)
 
     browser.quit()
