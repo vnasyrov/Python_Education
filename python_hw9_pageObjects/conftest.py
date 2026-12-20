@@ -5,6 +5,7 @@ import pytest
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
 from selene import browser
+from dotenv import load_dotenv
 
 from helpers import attach
 
@@ -21,11 +22,15 @@ def setup_browser(request):
     }
     options.capabilities.update(selenoid_capabilities)
 
+    load_dotenv()
+    selenoid_login = os.getenv('LOGIN')
+    selenoid_password = os.getenv('PASSWORD')
     selenoid_url = os.getenv('SELENOID_URL', 'selenoid.qa.guru')
-    print(os.getenv('SELENOID_URL'))
+    print('LOGIN:', bool(selenoid_login))
+    print('PASSWORD:', bool(selenoid_password))
 
     driver = webdriver.Remote(
-        command_executor=f"https://qa_engineer:-aAb_-4gs53FD@{selenoid_url}/wd/hub",
+        command_executor=f"https://{selenoid_login}:{selenoid_password}@{selenoid_url}/wd/hub",
         options=options
     )
 

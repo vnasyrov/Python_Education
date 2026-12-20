@@ -1,5 +1,6 @@
 selene==2.0.0rc9
 pytest==8.4.1
 selenium==4.35.0
-allure-pytest
-allure-python-commons
+allure-pytest==2.16.2
+allure-python-commons==2.16.2
+python-dotenv==1.2.4
