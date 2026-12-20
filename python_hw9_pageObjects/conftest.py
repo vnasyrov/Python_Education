@@ -26,8 +26,6 @@ def setup_browser(request):
     selenoid_login = os.getenv('LOGIN')
     selenoid_password = os.getenv('PASSWORD')
     selenoid_url = os.getenv('SELENOID_URL', 'selenoid.qa.guru')
-    print('LOGIN:', bool(selenoid_login))
-    print('PASSWORD:', bool(selenoid_password))
 
     driver = webdriver.Remote(
         command_executor=f"https://{selenoid_login}:{selenoid_password}@{selenoid_url}/wd/hub",
