@@ -1,6 +1,8 @@
-# Документация
-- [Selene. Роман Исаков](https://github.com/qa-guru/selene/blob/main/DOC.md)
-- [Selene. Яков Крамаренко](https://github.com/qa-guru/knowledge-base/wiki/5.-Selene-%231)
+# Урок 5. Основы Selene
+
+[Основная документация. Основы Selene](https://github.com/qa-guru/knowledge-base/wiki/5.-Selene-%231)
+
+Автор основной статьи — Яков Крамаренко. Дополнительно можно прочитать [руководство по Selene Романа Исакова](https://github.com/qa-guru/selene/blob/main/DOC.md).
 
 # Указать браузер по имени
 ```python
@@ -322,7 +324,7 @@ from selene import browser
 from pathlib import Path
 
 # Структура проекта:
-# python_hw5_selene_basics/              <- корень проекта
+# python_hw05_selene_basics/              <- корень проекта
 # ├── utils.py                      <- сюда кладём функцию path
 # ├── conftest.py                   <- фикстуры
 # ├── tests/
@@ -338,14 +340,14 @@ def path(file_name):                # file_name - параметр (имя фа�
         .joinpath(f'resources/{file_name}') # f'resources/{file_name}' - это f-строка
                                             # буква f перед кавычками означает что всё что в {}
                                             # будет заменено на значение параметра file_name
-                                            # например: /python_hw5_selene_basics/resources/1.jpg
+                                            # например: /python_hw05_selene_basics/resources/1.jpg
     )
 
 # если бы функция лежала в tests/test_demoqa_form.py - нужно два parent
 def path(file_name):
     return str(
-        Path(__file__).parent.parent        # /python_hw5_selene_basics/tests/ -> /python_hw5_selene_basics/
-        .joinpath(f'resources/{file_name}') # /python_hw5_selene_basics/resources/1.jpg
+        Path(__file__).parent.parent        # /python_hw05_selene_basics/tests/ -> /python_hw05_selene_basics/
+        .joinpath(f'resources/{file_name}') # /python_hw05_selene_basics/resources/1.jpg
     )
 
 # используем в тесте test_demoqa_form.py

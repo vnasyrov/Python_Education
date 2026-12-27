@@ -1,4 +1,7 @@
-# Работа с файлами в Python
+# Урок 7. Работа с файлами в Python
+
+[Основная документация. Работа с файлами в Python](https://github.com/qa-guru/knowledge-base/wiki/10.-Работаем-с-файлами-Python)
+
 Файл — это данные, сохранённые на диске. В автотестах мы часто скачиваем файлы, читаем отчёты, проверяем CSV/XLSX/PDF и собираем несколько файлов в ZIP-архив.
 
 Главное правило: путь говорит Python, **где лежит файл**, а режим открытия — **что с ним нужно сделать**.
@@ -22,7 +25,7 @@ file_path = "resources/users.csv"
 Представим, что проект устроен так:
 
 ```text
-qaguru_python21_hw7/
+python_hw07_file_work/
 ├── resources/
 │   └── users.csv
 └── tests/
@@ -42,20 +45,20 @@ current_file = Path(__file__)
 # Результат: Path('tests/test_users.py')
 
 absolute_file = current_file.resolve()
-# macOS/Linux: Path('/Users/ivan/qaguru_python21_hw7/tests/test_users.py')
-# Windows:     Path('C:/Users/ivan/qaguru_python21_hw7/tests/test_users.py')
+# macOS/Linux: Path('/Users/ivan/python_hw07_file_work/tests/test_users.py')
+# Windows:     Path('C:/Users/ivan/python_hw07_file_work/tests/test_users.py')
 
 tests_dir = absolute_file.parent
-# Результат: Path('/Users/ivan/qaguru_python21_hw7/tests')
+# Результат: Path('/Users/ivan/python_hw07_file_work/tests')
 
 project_dir = tests_dir.parent
-# Результат: Path('/Users/ivan/qaguru_python21_hw7')
+# Результат: Path('/Users/ivan/python_hw07_file_work')
 
 resources_dir = project_dir / "resources"
-# Результат: Path('/Users/ivan/qaguru_python21_hw7/resources')
+# Результат: Path('/Users/ivan/python_hw07_file_work/resources')
 
 users_file = resources_dir / "users.csv"
-# Результат: Path('/Users/ivan/qaguru_python21_hw7/resources/users.csv')
+# Результат: Path('/Users/ivan/python_hw07_file_work/resources/users.csv')
 
 print(users_file)
 ```
@@ -84,7 +87,7 @@ RESOURCES_DIR = PROJECT_DIR / "resources"  # Заходим в папку resour
 FILE_PATH = RESOURCES_DIR / "users.csv"    # Указываем файл users.csv
 
 print(FILE_PATH)
-# /Users/ivan/qaguru_python21_hw7/resources/users.csv
+# /Users/ivan/python_hw07_file_work/resources/users.csv
 ```
 
 Оператор `/` у объекта `Path` соединяет части пути. Здесь это не математическое деление:

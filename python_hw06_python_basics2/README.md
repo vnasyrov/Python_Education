@@ -1,3 +1,7 @@
+# Урок 6. Основы Python. Часть II
+
+[Основная документация. Основы Python. Часть II](https://github.com/qa-guru/knowledge-base/wiki/6.-Основы-Python.-Часть-II)
+
 # Boolean
 Функция bool() преобразует любой объект в True или False. Правило простое: False = пустое ("",[], {}), нулевое (0), ничто (None). True = всё остальное.
 

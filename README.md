@@ -10,30 +10,31 @@
 
 | № | Директория | Тема |
 |---:|---|---|
-| 1 | [`python_hw1_introductory_lesson`](https://github.com/vnasyrov/Python_Education/tree/main/python_hw1_introductory_lesson) | Вводное занятие: первый UI-тест с Playwright |
-| 2 | [`python_hw2_git`](https://github.com/vnasyrov/Python_Education/tree/main/python_hw2_git) | Git и GitHub: первый тест с Selene |
-| 3 | [`python_hw3_tools_and_libraries`](https://github.com/vnasyrov/Python_Education/tree/main/python_hw3_tools_and_libraries) | Инструменты и библиотеки: pytest, фикстуры и Selene |
-| 4 | [`python_hw4_python_basics1`](https://github.com/vnasyrov/Python_Education/tree/main/python_hw4_python_basics1) | Основы Python I: типы данных, коллекции и изменяемость |
-| 5 | [`python_hw5_selene_basics`](https://github.com/vnasyrov/Python_Education/tree/main/python_hw5_selene_basics) | Selene: поиск элементов и автоматизация формы DemoQA |
-| 6 | [`python_hw6_python_basics2`](https://github.com/vnasyrov/Python_Education/tree/main/python_hw6_python_basics2) | Основы Python II: условия, циклы и функции |
-| 7 | [`python_hw7_file_work`](https://github.com/vnasyrov/Python_Education/tree/main/python_hw7_file_work) | Работа с файлами: CSV, XLSX, PDF и ZIP |
-| 8 | [`python_hw8_python_basics3`](https://github.com/vnasyrov/Python_Education/tree/main/python_hw8_python_basics3) | Основы Python III: ООП, `Product`, `Cart` и pytest |
-| 9, 11, 12 | [`python_hw9_11_12_pageObjects_jenkins_parameters`](https://github.com/vnasyrov/Python_Education/tree/main/python_hw9_11_12_pageObjects_jenkins_parameters) | Page Objects, запуск тестов в Jenkins и управление параметрами |
-| 10 | [`python_hw10_allureReports`](https://github.com/vnasyrov/Python_Education/tree/main/python_hw10_allureReports) | Allure Reports: отчёты pytest, шаги, вложения и аннотации |
+| 1 | [`python_hw01_introductory_lesson`](./python_hw01_introductory_lesson) | Вводное занятие: первый UI-тест с Playwright |
+| 2 | [`python_hw02_git`](./python_hw02_git) | Git и GitHub: первый тест с Selene |
+| 3 | [`python_hw03_tools_and_libraries`](./python_hw03_tools_and_libraries) | Инструменты и библиотеки: pytest, фикстуры и Selene |
+| 4 | [`python_hw04_python_basics1`](./python_hw04_python_basics1) | Основы Python I: типы данных, коллекции и изменяемость |
+| 5 | [`python_hw05_selene_basics`](./python_hw05_selene_basics) | Selene: поиск элементов и автоматизация формы DemoQA |
+| 6 | [`python_hw06_python_basics2`](./python_hw06_python_basics2) | Основы Python II: условия, циклы и функции |
+| 7 | [`python_hw07_file_work`](./python_hw07_file_work) | Работа с файлами: CSV, XLSX, PDF и ZIP |
+| 8 | [`python_hw08_python_basics3`](./python_hw08_python_basics3) | Основы Python III: ООП, `Product`, `Cart` и pytest |
+| 9 | [`python_hw09_11_12_pageObjects_jenkins_parameters`](./python_hw09_11_12_pageObjects_jenkins_parameters) | Page Objects и регистрационная форма DemoQA |
+| 10 | [`python_hw10_allureReports`](./python_hw10_allureReports) | Allure Reports: отчёты pytest, шаги, вложения и аннотации |
+| 11–12 | [`python_hw09_11_12_pageObjects_jenkins_parameters`](./python_hw09_11_12_pageObjects_jenkins_parameters/README.md#jenkins) | Запуск в Jenkins и Selenoid, параметры браузера и переменные окружения |
 
 ## Структура репозитория
 
 ```text
 Python_Education/
-├── python_hw1_introductory_lesson/
-├── python_hw2_git/
-├── python_hw3_tools_and_libraries/
-├── python_hw4_python_basics1/
-├── python_hw5_selene_basics/
-├── python_hw6_python_basics2/
-├── python_hw7_file_work/
-├── python_hw8_python_basics3/
-├── python_hw9_11_12_pageObjects_jenkins_parameters/
+├── python_hw01_introductory_lesson/
+├── python_hw02_git/
+├── python_hw03_tools_and_libraries/
+├── python_hw04_python_basics1/
+├── python_hw05_selene_basics/
+├── python_hw06_python_basics2/
+├── python_hw07_file_work/
+├── python_hw08_python_basics3/
+├── python_hw09_11_12_pageObjects_jenkins_parameters/
 ├── python_hw10_allureReports/
 ├── .gitattributes
 ├── .gitignore
@@ -45,7 +46,7 @@ Python_Education/
 - исходный код и тесты;
 - собственный `requirements.txt`;
 - учебные ресурсы;
-- README или конспект, если он был в исходном проекте.
+- README.md с темой урока и учебными материалами.
 
 ## Как начать работу
 
@@ -73,13 +74,13 @@ python -m venv .venv
 Установить зависимости нужной домашней работы:
 
 ```bash
-pip install -r python_hw8_python_basics3/requirements.txt
+pip install -r python_hw08_python_basics3/requirements.txt
 ```
 
 Запустить её тесты:
 
 ```bash
-pytest python_hw8_python_basics3
+pytest python_hw08_python_basics3
 ```
 
 Путь можно заменить на директорию любого другого урока.

@@ -1,6 +1,6 @@
-# Allure Reports: отчёты для Python-тестов
+# Урок 10. Allure Reports для Python-тестов
 
-Материал урока: [QA.GURU — «9. Allure Reports Python»](https://github.com/qa-guru/knowledge-base/wiki/9.-Allure-Reports-Python). Полная статья с иллюстрациями доступна по ссылке; ниже — конспект с командами и примерами для этой домашней работы.
+[Основная документация. Allure Reports для Python-тестов](https://github.com/qa-guru/knowledge-base/wiki/9.-Allure-Reports-Python)
 
 Allure помогает разбирать результаты автотестов: видеть упавшие проверки, последовательность действий и диагностические вложения. Здесь используются Python, pytest, Selene и Allure Report 2.
 

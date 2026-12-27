@@ -1,3 +1,7 @@
+# Урок 4. Основы Python. Часть I
+
+[Основная документация. Основы Python. Часть I](https://github.com/qa-guru/knowledge-base/wiki/4.-Основы-Python)
+
 # Примитивные типы
   - Числа
   - Строки

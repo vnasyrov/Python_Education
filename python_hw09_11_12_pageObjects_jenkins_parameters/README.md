@@ -1,4 +1,6 @@
-# Урок 9. Page Object
+# Урок 9. Page Objects
+
+[Основная документация. Page Objects](https://github.com/qa-guru/knowledge-base/wiki/8.-Page-Objects)
 
 ## 1. Что такое PageObject
 Класс-«стена с выключателями» для одной страницы.
@@ -93,9 +95,11 @@ should_have_registered(email='a@a.ru', full_name='Ivan')
 
 ---
 
+<a name="jenkins"></a>
+
 # Уроки 11–12. Управляем параметрами в Python и Jenkins
 
-[Основная документация QA.GURU — создаём задачу в Jenkins и управляем параметрами Python](https://github.com/qa-guru/knowledge-base/wiki/11.-Jenkins.-Создаем-первую-задачу-и-управляем-параметрами-Python)
+[Основная документация. Управляем параметрами в Python и Jenkins](https://github.com/qa-guru/knowledge-base/wiki/11.-Jenkins.-Создаем-первую-задачу-и-управляем-параметрами-Python)
 
 Когда Selenoid не смог запустить Chrome `158.0`, мы поменяли версию на `160.0` прямо в коде. Теперь версию можно выбрать в Jenkins и запустить тот же тест без нового коммита.
 
@@ -110,7 +114,7 @@ should_have_registered(email='a@a.ru', full_name='Ivan')
 
 [Сравнить два способа передачи](#compare) · [Проверить сборку](#check) · [Разобрать ошибку](#errors)
 
-Команды для терминала запускай из папки `python_hw9_11_12_pageObjects_jenkins_parameters` с активным виртуальным окружением. Фрагменты Python показывают отдельные части твоего проекта.
+Команды для терминала запускай из папки `python_hw09_11_12_pageObjects_jenkins_parameters` с активным виртуальным окружением. Фрагменты Python показывают отдельные части твоего проекта.
 
 <a id="login"></a>
 ## 1. Как логин попадает из файла в Python
@@ -122,7 +126,7 @@ should_have_registered(email='a@a.ru', full_name='Ivan')
 На твоём компьютере `.env` лежит рядом с `conftest.py`. Мы добавили `.env` в `.gitignore`, и файл остался на твоём компьютере. Поэтому в учебной сборке Jenkins создаёт свой экземпляр файла перед запуском тестов.
 
 ```text
-python_hw9_11_12_pageObjects_jenkins_parameters/
+python_hw09_11_12_pageObjects_jenkins_parameters/
 ├── .env
 ├── .gitignore
 ├── conftest.py
@@ -137,12 +141,12 @@ LOGIN=ivan
 PASSWORD=12345
 ```
 
-В учебном Jenkins шаг **Create/Update Text File** стоит выше **Execute shell**. В **File Path** указан путь от корня репозитория `python_hw9_11_12_pageObjects_jenkins_parameters/.env`. Включены **Create at Workspace** и **Overwrite file**.
+В учебном Jenkins шаг **Create/Update Text File** стоит выше **Execute shell**. В **File Path** указан путь от корня репозитория `python_hw09_11_12_pageObjects_jenkins_parameters/.env`. Включены **Create at Workspace** и **Overwrite file**.
 
 Два других пути в настройках этой сборки зависят от имени папки проекта.
 
-- **Execute shell** — перед установкой зависимостей перейди в папку проекта командой `cd python_hw9_11_12_pageObjects_jenkins_parameters`.
-- **Post-build Actions → Allure Report → Results → Path** — укажи `python_hw9_11_12_pageObjects_jenkins_parameters/allure-results`.
+- **Execute shell** — перед установкой зависимостей перейди в папку проекта командой `cd python_hw09_11_12_pageObjects_jenkins_parameters`.
+- **Post-build Actions → Allure Report → Results → Path** — укажи `python_hw09_11_12_pageObjects_jenkins_parameters/allure-results`.
 
 > **О паролях.** Содержимое **Text File Content** видно тем, у кого есть доступ к соответствующим настройкам. Для настоящих секретов используй Jenkins Credentials. Не выводи пароль или полный адрес с паролем в лог. Если действующий пароль уже попал в GitHub или лог сборки, его нужно сменить.
 
@@ -398,4 +402,4 @@ git status --short --ignored -- .env
 
 Правило `.env` должно быть в `.gitignore` рядом с файлом или выше по дереву папок. Правило внутри `.venv/` действует только в этой папке и её подпапках.
 
-Дополнительные материалы — [учебный conftest.py](https://github.com/qa-guru/qa_guru_python_1_9_jenkins/blob/master/conftest.py) · [твой проект](https://github.com/vnasyrov/Python_Education/tree/main/python_hw9_11_12_pageObjects_jenkins_parameters) · [python-dotenv](https://pypi.org/project/python-dotenv/)
+Дополнительные материалы — [учебный conftest.py](https://github.com/qa-guru/qa_guru_python_1_9_jenkins/blob/master/conftest.py) · [твой проект](https://github.com/vnasyrov/Python_Education/tree/main/python_hw09_11_12_pageObjects_jenkins_parameters) · [python-dotenv](https://pypi.org/project/python-dotenv/)
