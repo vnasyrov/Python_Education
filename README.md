@@ -2,7 +2,7 @@
 
 Учебный монорепозиторий с домашними работами по Python и автоматизации тестирования.
 
-Каждая домашняя работа находится в отдельной директории, сохраняет исходное название и остаётся самостоятельным мини-проектом со своим кодом, материалами и зависимостями.
+Каждый учебный проект хранится в отдельной папке. Уроки 9, 11 и 12 объединены в одном проекте с тестами регистрационной формы DemoQA.
 
 > Один курс — один аккуратный репозиторий. Нужный урок легко найти по номеру домашней работы.
 
@@ -18,7 +18,7 @@
 | 6 | [`python_hw6_python_basics2`](https://github.com/vnasyrov/Python_Education/tree/main/python_hw6_python_basics2) | Основы Python II: условия, циклы и функции |
 | 7 | [`python_hw7_file_work`](https://github.com/vnasyrov/Python_Education/tree/main/python_hw7_file_work) | Работа с файлами: CSV, XLSX, PDF и ZIP |
 | 8 | [`python_hw8_python_basics3`](https://github.com/vnasyrov/Python_Education/tree/main/python_hw8_python_basics3) | Основы Python III: ООП, `Product`, `Cart` и pytest |
-| 9 | [`python_hw9_pageObjects`](https://github.com/vnasyrov/Python_Education/tree/main/python_hw9_pageObjects) | Page Objects: вынос работы со страницей DemoQA в отдельный класс |
+| 9, 11, 12 | [`python_hw9_11_12_pageObjects_jenkins_parameters`](https://github.com/vnasyrov/Python_Education/tree/main/python_hw9_11_12_pageObjects_jenkins_parameters) | Page Objects, запуск тестов в Jenkins и управление параметрами |
 | 10 | [`python_hw10_allureReports`](https://github.com/vnasyrov/Python_Education/tree/main/python_hw10_allureReports) | Allure Reports: отчёты pytest, шаги, вложения и аннотации |
 
 ## Структура репозитория
@@ -33,14 +33,14 @@ Python_Education/
 ├── python_hw6_python_basics2/
 ├── python_hw7_file_work/
 ├── python_hw8_python_basics3/
-├── python_hw9_pageObjects/
+├── python_hw9_11_12_pageObjects_jenkins_parameters/
 ├── python_hw10_allureReports/
 ├── .gitattributes
 ├── .gitignore
 └── README.md
 ```
 
-Внутри каждой директории находятся файлы конкретного урока:
+В каждой папке собраны материалы проекта.
 
 - исходный код и тесты;
 - собственный `requirements.txt`;
@@ -91,7 +91,7 @@ pytest python_hw8_python_basics3
         │
         ├── общее оглавление и навигация
         │
-        └── отдельная директория для каждой домашней работы
+        └── отдельная директория для каждого проекта
                 ├── свой код
                 ├── свои тесты
                 ├── свои ресурсы
@@ -101,19 +101,19 @@ pytest python_hw8_python_basics3
 Такой формат позволяет:
 
 - видеть весь учебный путь в одном месте;
-- не смешивать задания разных уроков;
+- объединять связанные задания в одном проекте;
 - переходить к нужной работе прямо из таблицы;
 - использовать один Git-репозиторий вместо множества отдельных;
 - добавлять следующие работы по тому же шаблону.
 
 ## Как добавить следующую домашнюю работу
 
-1. Создать директорию с номером и названием урока, например `python_hw11_new_topic`.
+1. Создать директорию с номером и названием урока, например `python_hw13_new_topic`.
 2. Поместить внутрь код, тесты, ресурсы и `requirements.txt`.
 3. Добавить новую строку в таблицу [«Домашние работы»](#домашние-работы) и обновить [структуру репозитория](#структура-репозитория).
 4. Зафиксировать изменения одним понятным коммитом.
 
 ```bash
-git add python_hw11_new_topic README.md
-git commit -m "feat: add homework 11"
+git add python_hw13_new_topic README.md
+git commit -m "feat: add homework 13"
 ```

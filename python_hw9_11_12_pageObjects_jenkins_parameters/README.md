@@ -108,9 +108,9 @@ should_have_registered(email='a@a.ru', full_name='Ivan')
 | [Версию Chrome](#version) | В Jenkins, параметр `BROWSER_VERSION` | `request.config.getoption('--browser_version')` |
 | Сайт, который откроет браузер | В `conftest.py` | `browser.config.base_url = 'https://demoqa.com'` |
 
-[Сравнить два способа передачи](#compare) · [Проверить сборку](#check) · [Разобрать ошибку](#errors) · [Проверить себя](#quiz)
+[Сравнить два способа передачи](#compare) · [Проверить сборку](#check) · [Разобрать ошибку](#errors)
 
-Команды для терминала запускай из папки `python_hw9_pageObjects` с активным виртуальным окружением. Фрагменты Python показывают отдельные части твоего проекта.
+Команды для терминала запускай из папки `python_hw9_11_12_pageObjects_jenkins_parameters` с активным виртуальным окружением. Фрагменты Python показывают отдельные части твоего проекта.
 
 <a id="login"></a>
 ## 1. Как логин попадает из файла в Python
@@ -122,7 +122,7 @@ should_have_registered(email='a@a.ru', full_name='Ivan')
 На твоём компьютере `.env` лежит рядом с `conftest.py`. Мы добавили `.env` в `.gitignore`, и файл остался на твоём компьютере. Поэтому в учебной сборке Jenkins создаёт свой экземпляр файла перед запуском тестов.
 
 ```text
-python_hw9_pageObjects/
+python_hw9_11_12_pageObjects_jenkins_parameters/
 ├── .env
 ├── .gitignore
 ├── conftest.py
@@ -137,7 +137,12 @@ LOGIN=ivan
 PASSWORD=12345
 ```
 
-В учебном Jenkins шаг **Create/Update Text File** стоит выше **Execute shell**. В **File Path** указан путь от корня репозитория `python_hw9_pageObjects/.env`. Включены **Create at Workspace** и **Overwrite file**.
+В учебном Jenkins шаг **Create/Update Text File** стоит выше **Execute shell**. В **File Path** указан путь от корня репозитория `python_hw9_11_12_pageObjects_jenkins_parameters/.env`. Включены **Create at Workspace** и **Overwrite file**.
+
+Два других пути в настройках этой сборки зависят от имени папки проекта.
+
+- **Execute shell** — перед установкой зависимостей перейди в папку проекта командой `cd python_hw9_11_12_pageObjects_jenkins_parameters`.
+- **Post-build Actions → Allure Report → Results → Path** — укажи `python_hw9_11_12_pageObjects_jenkins_parameters/allure-results`.
 
 > **О паролях.** Содержимое **Text File Content** видно тем, у кого есть доступ к соответствующим настройкам. Для настоящих секретов используй Jenkins Credentials. Не выводи пароль или полный адрес с паролем в лог. Если действующий пароль уже попал в GitHub или лог сборки, его нужно сменить.
 
@@ -393,20 +398,4 @@ git status --short --ignored -- .env
 
 Правило `.env` должно быть в `.gitignore` рядом с файлом или выше по дереву папок. Правило внутри `.venv/` действует только в этой папке и её подпапках.
 
-<a id="quiz"></a>
-## 7. Самопроверка
-
-1. Jenkins уже передал `LOGIN=ivan`. Что вернёт `os.getenv('LOGIN')`, если файла `.env` нет?
-2. В Jenkins выбрали `159.0`, но из команды убрали `--browser_version=${BROWSER_VERSION}`. Какую версию запросит текущий код?
-3. В консоли видна команда с `159.0`. Где посмотреть, какая версия Chrome действительно запустилась?
-
-<details>
-<summary>Сверить ответы</summary>
-
-1. `'ivan'`. Значение уже есть в окружении.
-2. `'160.0'`. Сработает `default` из `parser.addoption()`.
-3. В `driver.capabilities.get('browserVersion')` после создания браузера.
-
-</details>
-
-Дополнительные материалы — [учебный conftest.py](https://github.com/qa-guru/qa_guru_python_1_9_jenkins/blob/master/conftest.py) · [твой проект](https://github.com/vnasyrov/Python_Education/tree/main/python_hw9_pageObjects) · [python-dotenv](https://pypi.org/project/python-dotenv/)
+Дополнительные материалы — [учебный conftest.py](https://github.com/qa-guru/qa_guru_python_1_9_jenkins/blob/master/conftest.py) · [твой проект](https://github.com/vnasyrov/Python_Education/tree/main/python_hw9_11_12_pageObjects_jenkins_parameters) · [python-dotenv](https://pypi.org/project/python-dotenv/)
