@@ -9,12 +9,16 @@ from dotenv import load_dotenv
 
 from helpers import attach
 
+def pytest_addoption(parser):
+    parser.addoption('--browser_version', default='160.0')
+
 @pytest.fixture(scope='function')
 def setup_browser(request):
     options = Options()
+    browser_version = request.config.getoption('--browser_version')
     selenoid_capabilities = {
         "browserName": "chrome",
-        "browserVersion": "160.0",
+        "browserVersion": browser_version,
         "selenoid:options": {
             "enableVNC": True,
             "enableVideo": True
