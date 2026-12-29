@@ -2,7 +2,7 @@
 
 Учебный монорепозиторий с домашними работами по Python и автоматизации тестирования.
 
-Каждый учебный проект хранится в отдельной папке. Уроки 9, 11 и 12 объединены в одном проекте с тестами регистрационной формы DemoQA.
+Каждый учебный проект хранится в отдельной папке. Уроки 9, 11 и 12 объединены в одном проекте с тестами регистрационной формы DemoQA. В уроке 13 тот же проект отправляет результаты в Telegram через Jenkins.
 
 > Один курс — один аккуратный репозиторий. Нужный урок легко найти по номеру домашней работы.
 
@@ -21,6 +21,7 @@
 | 9 | [`python_hw09_11_12_pageObjects_jenkins_parameters`](./python_hw09_11_12_pageObjects_jenkins_parameters) | Page Objects и регистрационная форма DemoQA |
 | 10 | [`python_hw10_allureReports`](./python_hw10_allureReports) | Allure Reports: отчёты pytest, шаги, вложения и аннотации |
 | 11–12 | [`python_hw09_11_12_pageObjects_jenkins_parameters`](./python_hw09_11_12_pageObjects_jenkins_parameters/README.md#jenkins) | Запуск в Jenkins и Selenoid, параметры браузера и переменные окружения |
+| 13 | [`python_hw13_telegram_notifications`](./python_hw13_telegram_notifications) | Telegram-бот и уведомления о результатах автотестов из Jenkins |
 
 ## Структура репозитория
 
@@ -36,17 +37,13 @@ Python_Education/
 ├── python_hw08_python_basics3/
 ├── python_hw09_11_12_pageObjects_jenkins_parameters/
 ├── python_hw10_allureReports/
+├── python_hw13_telegram_notifications/
 ├── .gitattributes
 ├── .gitignore
 └── README.md
 ```
 
-В каждой папке собраны материалы проекта.
-
-- исходный код и тесты;
-- собственный `requirements.txt`;
-- учебные ресурсы;
-- README.md с темой урока и учебными материалами.
+В папке каждого проекта с автотестами хранятся код, тесты, учебные ресурсы и свой `requirements.txt`. В README.md собраны материалы урока и ссылки на документацию.
 
 ## Как начать работу
 
@@ -83,7 +80,7 @@ pip install -r python_hw08_python_basics3/requirements.txt
 pytest python_hw08_python_basics3
 ```
 
-Путь можно заменить на директорию любого другого урока.
+Путь можно заменить на директорию другого проекта с тестами. Для [урока 13](./python_hw13_telegram_notifications) тесты и зависимости берём из [проекта DemoQA](./python_hw09_11_12_pageObjects_jenkins_parameters).
 
 ## Принцип организации
 
@@ -109,12 +106,12 @@ pytest python_hw08_python_basics3
 
 ## Как добавить следующую домашнюю работу
 
-1. Создать директорию с номером и названием урока, например `python_hw13_new_topic`.
-2. Поместить внутрь код, тесты, ресурсы и `requirements.txt`.
+1. Создать директорию с номером и названием урока, например `python_hw14_new_topic`.
+2. Добавить README и материалы урока. Если тесты уже есть в другом проекте, дать на них ссылку.
 3. Добавить новую строку в таблицу [«Домашние работы»](#домашние-работы) и обновить [структуру репозитория](#структура-репозитория).
 4. Зафиксировать изменения одним понятным коммитом.
 
 ```bash
-git add python_hw13_new_topic README.md
-git commit -m "feat: add homework 13"
+git add python_hw14_new_topic README.md
+git commit -m "feat: add homework 14"
 ```

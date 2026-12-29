@@ -1,0 +1,17 @@
+{
+  "base": {
+    "project": "${JOB_BASE_NAME}",
+    "environment": "DEV",
+    "comment": "Проверка регистрационной формы",
+    "reportLink": "${BUILD_URL}allure/",
+    "language": "en",
+    "allureFolder": "allure-report",
+    "enableChart": true,
+    "enableSuitesPublishing": false
+  },
+  "telegram": {
+    "token": "${TG_BOT_TOKEN}",
+    "chat": "${TG_CHAT_ID}",
+    "replyTo": ""
+  }
+}
